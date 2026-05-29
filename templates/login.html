@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CodeArena AI Login</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- BACKGROUND GLOW -->
+  <div class="background-glow"></div>
+
+  <!-- LOGIN CONTAINER -->
+  <div class="login-container">
+    <div class="login-box">
+      <h1>CodeArena AI</h1>
+
+      <p>
+        Enter the Future of Coding &
+        Interview Intelligence
+      </p>
+
+      <form id="loginForm" action="{{ url_for('auth.login') }}" method="POST">
+        <div class="input-box">
+          <input type="email" name="email" placeholder="Enter Email" required>
+        </div>
+
+        <div class="input-box">
+          <input type="password" name="password" placeholder="Enter Password" required>
+        </div>
+
+        <button type="submit" class="login-btn">
+          Login
+        </button>
+      </form>
+
+      <div class="extra-links">
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

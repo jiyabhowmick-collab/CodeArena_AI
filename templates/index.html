@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeArena AI</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">CodeArena AI</div>
+
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#arena">Arena</a></li>
+        <li><a href="#mockInterview">AI Interview</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+      </ul>
+
+      <a href="{{ url_for('auth.login') }}">
+        <button class="glow-btn">Get Started</button>
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>
+        AI-Powered Competitive Coding &
+        Interview Intelligence Platform
+      </h1>
+
+      <p>
+        Practice. Compete. Analyze.
+        Crack Interviews Smarter.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="primary-btn" onclick="scrollToArena()">
+          Start Coding
+        </button>
+
+        <button
+          class="secondary-btn"
+          onclick="scrollToMockInterview()">
+          Mock Interview
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="AI Coding" />
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <h2>Core Features</h2>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <h3>AI Coding Arena</h3>
+        <p>
+          Solve coding challenges with AI-generated hints,
+          optimization suggestions, and test cases.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Behavioral Intelligence</h3>
+        <p>
+          AI-powered interview analysis with emotion detection,
+          confidence tracking, and communication scoring.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <h3>AI Mentor</h3>
+        <p>
+          Personalized coding guidance, interview tips,
+          and intelligent recommendations.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Leaderboard & Contests</h3>
+        <p>
+          Participate in coding contests, earn XP,
+          unlock badges, and climb rankings.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CODING ARENA -->
+  <section class="arena-section" id="arena">
+    <div class="arena-left">
+      <h2>AI Coding Arena</h2>
+      <p>Practice coding with futuristic AI simulation.</p>
+
+      <select id="languageSelect" class="language-select">
+        <option value="javascript">JavaScript</option>
+        <option value="c">C</option>
+        <option value="cpp">C++</option>
+        <option value="python">Python</option>
+      </select>
+
+      <button class="primary-btn" onclick="runArenaCode()">
+        Run Code
+      </button>
+    </div>
+
+    <div class="code-window">
+      <div class="window-top">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+
+      <textarea id="codeEditor">
+console.log("Welcome to CodeArena AI");
+      </textarea>
+
+      <div class="output-section">
+        <h3>Output:</h3>
+        <div id="codeOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCK INTERVIEW SECTION -->
+  <section class="interview-section" id="interview">
+    <section class="mock-interview-section" id="mockInterview">
+      <h2>AI-Powered Mock Interview Chamber</h2>
+
+      <div class="mock-interview-container">
+        <div class="video-panel">
+          <video id="video" autoplay muted playsinline></video>
+          <div class="mic-status">🎤 Microphone Active</div>
+        </div>
+
+        <div class="interview-panel">
+          <h3 id="questionText">Tell me about yourself.</h3>
+
+          <div class="interview-buttons">
+            <button class="primary-btn" onclick="nextQuestion()">
+              Next Question
+            </button>
+
+            <button class="secondary-btn" onclick="startInterview()">
+              Start AI Analysis
+            </button>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="analytics-card">
+              <h4>Confidence</h4>
+              <span id="confidenceScore">0%</span>
+            </div>
+
+            <div class="analytics-card">
+              <h4>Eye Contact</h4>
+              <span id="eyeScore">0%</span>
+            </div>
+
+            <div class="analytics-card">
+              <h4>Emotion</h4>
+              <span id="emotionState">Neutral</span>
+            </div>
+
+            <div class="analytics-card">
+              <h4>Communication</h4>
+              <span id="communicationScore">0%</span>
+            </div>
+          </div>
+
+          <div class="filler-section">
+            <h4>Detected Filler Words</h4>
+            <p id="fillerWords">None</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>AI Behavioral Interview Chamber</h2>
+    <div class="interview-container">
+      <div class="interview-box">
+        <h3>Confidence Analysis</h3>
+        <p>Track confidence level during interviews.</p>
+      </div>
+
+      <div class="interview-box">
+        <h3>Emotion Detection</h3>
+        <p>Analyze stress and emotional patterns.</p>
+      </div>
+
+      <div class="interview-box">
+        <h3>Communication Score</h3>
+        <p>Evaluate speaking fluency and filler words.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="leaderboard" id="leaderboard">
+    <h2>Top Coders</h2>
+
+    <table>
+      <tr>
+        <th>Rank</th>
+        <th>Name</th>
+        <th>XP</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Alex</td>
+        <td>9800</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Sophia</td>
+        <td>9200</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Rahul</td>
+        <td>8700</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>CodeArena AI</h3>
+    <p>The Future of Competitive Coding & Interview Preparation</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

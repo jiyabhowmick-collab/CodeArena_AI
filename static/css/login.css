@@ -1,0 +1,150 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#050816;
+  font-family:'Orbitron', sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+/* BACKGROUND GLOW */
+
+.background-glow{
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle, #00f7ff33, transparent);
+  filter:blur(60px);
+  animation:pulse 4s infinite alternate;
+}
+
+@keyframes pulse{
+
+  from{
+    transform:scale(1);
+  }
+
+  to{
+    transform:scale(1.2);
+  }
+
+}
+
+/* LOGIN CONTAINER */
+
+.login-container{
+  position:relative;
+  z-index:10;
+}
+
+.login-box{
+  width:400px;
+  padding:50px;
+  background:rgba(16, 25, 53, 0.8);
+  border:1px solid #00f7ff44;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 25px #00f7ff33;
+  text-align:center;
+}
+
+/* TITLE */
+
+.login-box h1{
+  color:#00f7ff;
+  margin-bottom:15px;
+  font-size:36px;
+}
+
+.login-box p{
+  color:#cccccc;
+  margin-bottom:35px;
+  line-height:1.5;
+}
+
+/* INPUTS */
+
+.input-box{
+  margin-bottom:25px;
+}
+
+.input-box input{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:#0b1023;
+  color:white;
+  font-size:16px;
+  border:1px solid transparent;
+  transition:0.3s;
+}
+
+.input-box input:focus{
+  border:1px solid #00f7ff;
+  box-shadow:0 0 15px #00f7ff55;
+}
+
+/* BUTTON */
+
+.login-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  background:#00f7ff;
+  color:black;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 20px #00f7ff55;
+}
+
+.login-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 30px #00f7ff;
+}
+
+/* LINKS */
+
+.extra-links{
+  margin-top:25px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.extra-links a{
+  color:#00f7ff;
+  text-decoration:none;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.extra-links a:hover{
+  color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px){
+
+  .login-box{
+    width:90%;
+    padding:35px;
+  }
+
+  .login-box h1{
+    font-size:28px;
+  }
+
+}
